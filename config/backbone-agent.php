@@ -34,6 +34,16 @@ return [
     ],
 
     /**
+     * Composer configuration
+     */
+    'composer' => [
+        /**
+         * Composer binary path
+         */
+        'binary_path' => env('BACKBONE_AGENT_COMPOSER_BINARY_PATH', 'composer'),
+    ],
+
+    /**
      * PHP file scanner configuration
      *
      * Scans the public folder (including sub folders) every 15 seconds for PHP files.

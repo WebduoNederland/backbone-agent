@@ -15,6 +15,8 @@ class GetOutdatedComposerDependenciesTest extends TestCase
     #[Test]
     public function it_returns_the_outdated_composer_dependencies(): void
     {
+        config()->set('backbone-agent.composer.binary_path', '::composer-binary-path::');
+
         Process::fake([
             '*' => Process::result(output: (string) json_encode([
                 'installed' => [
@@ -31,7 +33,7 @@ class GetOutdatedComposerDependenciesTest extends TestCase
             ['name' => 'spatie/db-dumper', 'version' => '4.1.1', 'latest_version' => '4.1.2', 'update_type' => ComposerUpdateType::Patch],
         ], app(GetOutdatedComposerDependencies::class)->get());
 
-        Process::assertRan(fn (PendingProcess $process): bool => $process->command === ['composer', 'outdated', '--direct', '--format=json', '--no-interaction', '--no-ansi', '--working-dir='.base_path()]);
+        Process::assertRan(fn (PendingProcess $process): bool => $process->command === ['::composer-binary-path::', 'outdated', '--direct', '--format=json', '--no-interaction', '--no-ansi', '--working-dir='.base_path()]);
     }
 
     #[Test]
