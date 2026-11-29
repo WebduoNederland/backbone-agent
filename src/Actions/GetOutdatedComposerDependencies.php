@@ -11,7 +11,7 @@ class GetOutdatedComposerDependencies
     public function get(): array
     {
         $result = Process::run([
-            'composer',
+            config()->string('backbone-agent.composer.binary_path'),
             'outdated',
             '--direct',
             '--format=json',

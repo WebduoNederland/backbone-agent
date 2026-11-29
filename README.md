@@ -37,6 +37,7 @@ php artisan vendor:publish --provider="WebduoNederland\BackboneAgent\ServiceProv
 | --- | --- | --- |
 | `BACKBONE_AGENT_MYSQL_DUMP_BINARY_PATH` | `null` | Folder containing the `mysqldump` binary, when it is not in the `PATH` |
 | `BACKBONE_AGENT_MYSQL_SOCKET_PATH` | `null` | MySQL socket to use for database dumps |
+| `BACKBONE_AGENT_COMPOSER_BINARY_PATH` | `composer` | Path to the `composer` binary, when it is not in the `PATH` |
 | `BACKBONE_AGENT_PANIC_MODE` | `false` | Shut down the server when a PHP file is found in the public folder |
 | `BACKBONE_AGENT_SHUTDOWN_COMMAND` | `sudo -n shutdown -h now` | Command used to shut down the server in panic mode |
 
