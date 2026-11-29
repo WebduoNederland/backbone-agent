@@ -8,6 +8,7 @@ Laravel package that connects a Laravel project to [Backbone](https://github.com
 - Laravel 12+
 - Laravel Horizon
 - MySQL with `mysqldump` available (only required for the database dumps module)
+- Composer available on the server (only required for the outdated Composer dependencies module)
 
 ## Installation
 
