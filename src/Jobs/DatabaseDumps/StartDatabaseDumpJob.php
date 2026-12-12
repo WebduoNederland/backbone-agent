@@ -2,6 +2,7 @@
 
 namespace WebduoNederland\BackboneAgent\Jobs\DatabaseDumps;
 
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -10,7 +11,7 @@ use WebduoNederland\BackboneAgent\Actions\DatabaseDumps\StartDatabaseDump;
 use WebduoNederland\BackboneAgent\Clients\BackboneApi;
 use WebduoNederland\BackboneAgent\Enums\DatabaseDumpStatus;
 
-class StartDatabaseDumpJob implements ShouldBeUnique, ShouldQueue
+class StartDatabaseDumpJob implements ShouldBeEncrypted, ShouldBeUnique, ShouldQueue
 {
     use Queueable;
 
@@ -18,7 +19,7 @@ class StartDatabaseDumpJob implements ShouldBeUnique, ShouldQueue
         protected int $id,
         protected string $fileName,
         protected array $excludeTables,
-        protected array $sftpCredentials,
+        #[\SensitiveParameter] protected array $sftpCredentials,
     ) {
         $this->onQueue(config()->string('backbone-agent.database_dumps.queue'));
     }

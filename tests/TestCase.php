@@ -17,6 +17,8 @@ class TestCase extends BaseTestCase
 
     protected function defineEnvironment($app): void
     {
+        config()->set('app.key', 'base64:'.base64_encode(random_bytes(32)));
+
         Http::preventStrayRequests();
     }
 }

@@ -9,7 +9,7 @@ use WebduoNederland\BackboneAgent\Enums\DatabaseDumpStatus;
 
 class StartDatabaseDump
 {
-    public function start(int $id, string $fileName, array $excludeTables, array $sftpCredentials): void
+    public function start(int $id, string $fileName, array $excludeTables, #[\SensitiveParameter] array $sftpCredentials): void
     {
         $defaultConnectionName = config()->string('database.default', '');
 

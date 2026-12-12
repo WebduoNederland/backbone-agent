@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Storage;
 
 class UploadDatabaseDump
 {
-    public function upload(array $sftpCredentials, string $fileName): void
+    public function upload(#[\SensitiveParameter] array $sftpCredentials, string $fileName): void
     {
         $localDisk = Storage::createLocalDriver([
             'driver' => 'local',
